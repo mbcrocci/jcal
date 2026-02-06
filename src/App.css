@@ -1,0 +1,252 @@
+/* ==============================
+   Calendar Container
+   ============================== */
+
+.calendar {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 3rem 2.5rem;
+  position: relative;
+}
+
+/* ==============================
+   Header
+   ============================== */
+
+.calendar-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.month-name {
+  font-family: 'Bodoni Moda', 'Georgia', serif;
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 700;
+  font-style: italic;
+  font-optical-sizing: auto;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: 0;
+  color: var(--text);
+  animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.year-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  color: var(--text-dim);
+  animation: fadeIn 1s 0.4s both;
+}
+
+/* ==============================
+   Separator
+   ============================== */
+
+.separator {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    var(--accent-muted) 60%,
+    transparent 100%
+  );
+  margin-bottom: 2rem;
+  animation: expandX 0.9s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: left center;
+}
+
+/* ==============================
+   Grid
+   ============================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+/* ==============================
+   Weekday Labels
+   ============================== */
+
+.weekday {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  text-align: center;
+  padding: 0.6rem 0 0.75rem;
+  color: var(--text);
+  user-select: none;
+  animation: fadeIn 0.6s 0.5s both;
+}
+
+/* ==============================
+   Day Cells
+   ============================== */
+
+.cell {
+  aspect-ratio: 1;
+  border: 2px solid var(--border-strong);
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0.45rem 0.55rem;
+  cursor: default;
+  transition:
+    background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: cellReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cell:hover:not(.cell--empty):not(.cell--today) {
+  background: var(--cell-hover);
+  border-color: var(--border-hover);
+  transform: scale(1.03);
+}
+
+.cell--empty {
+  border-color: transparent;
+  pointer-events: none;
+  animation: none;
+  opacity: 0;
+}
+
+
+/* ==============================
+   Day Numbers
+   ============================== */
+
+.cell-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+/* ==============================
+   Print Layout
+   ============================== */
+
+@media print {
+  .calendar {
+    max-width: none;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .calendar-header {
+    margin-bottom: 3mm;
+    flex-shrink: 0;
+  }
+
+  .month-name {
+    font-size: 14mm;
+    animation: none !important;
+  }
+
+  .year-label {
+    font-size: 3.5mm;
+    animation: none !important;
+  }
+
+  .separator {
+    height: 0.5mm;
+    background: var(--accent);
+    margin-bottom: 3mm;
+    flex-shrink: 0;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .grid {
+    flex: 1;
+    gap: 2px;
+    grid-auto-rows: 1fr;
+  }
+
+  .weekday {
+    font-size: 2.2mm;
+    padding: 1mm 0 1.5mm;
+    animation: none !important;
+  }
+
+  .cell {
+    aspect-ratio: auto;
+    border: 2px solid var(--border-strong);
+    border-radius: 2px;
+    padding: 1.5mm 2mm;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none;
+  }
+
+  .cell--empty {
+    border-color: transparent;
+    opacity: 0 !important;
+  }
+
+  .cell-num {
+    font-size: 3.2mm;
+  }
+}
+
+/* ==============================
+   Animations
+   ============================== */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes expandX {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cellReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
